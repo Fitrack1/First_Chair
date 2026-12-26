@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>First Chair: scan to play</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="icon.png">
+<style>@font-face{font-family:"Barlow Condensed";font-weight:800;src:url(barlow-condensed-800.woff2) format("woff2")}@font-face{font-family:Barlow;font-weight:600;src:url(barlow-600.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0}body{min-height:100dvh;background:#0c1a27;color:#f7fafc;font:600 16px/1.45 Barlow,system-ui,sans-serif;display:grid;justify-items:center;align-content:center;gap:18px;padding:20px}
+canvas{display:block;width:min(100%,56dvh,460px);height:auto;border-radius:14px}nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}button,a{font:inherit;color:#11202d;background:#f7fafc;border:0;border-radius:10px;padding:0 20px;height:48px;line-height:48px;text-decoration:none;cursor:pointer}.go{background:#e8472a;color:#fff}:focus-visible{outline:3px solid #fff;outline-offset:3px}
+p{max-width:46ch;text-align:center}@media print{body{background:#fff;padding:0}nav,p{display:none}canvas{width:100%;max-width:7in;border-radius:0}}</style></head>
+<body><canvas id="c" width="1200" height="1600" role="img" aria-label="QR code that opens First Chair"></canvas>
+<nav><button class="go" id="save">Save image</button><button id="print">Print</button><a href="./">Play</a></nav><p id="msg" hidden></p>
+<script src="qrcode.js"></script><script>
+// the code always points at wherever this page is hosted, so it stays right if the game moves
+const url=new URL('./',location.href).href.split(/[?#]/)[0],c=document.getElementById('c'),g=c.getContext('2d'),msg=document.getElementById('msg');
+if(!/^https:/.test(url)){msg.hidden=false;msg.textContent='Open this page from the live site. Right now it points at '+url+', which nobody else can reach.'}
+const photo=new Image();photo.src='poster.jpg';
+Promise.all([photo.decode().catch(()=>{}),document.fonts.load('800 200px "Barlow Condensed"'),document.fonts.load('600 40px Barlow')]).then(()=>{
+  g.fillStyle='#f7fafc';g.fillRect(0,0,1200,1600);if(photo.naturalWidth)g.drawImage(photo,0,0,1200,760);
+  g.fillStyle='#fff';g.font='800 190px "Barlow Condensed","Arial Narrow",sans-serif';g.textBaseline='alphabetic';g.shadowColor='#1d3f66b0';g.shadowBlur=36;g.fillText('First Chair',64,206);g.shadowBlur=0;
+  const q=qrcode(0,'Q');q.addData(url);q.make();const n=q.getModuleCount(),px=Math.floor(560/n),S=px*n,x0=64,y0=760+Math.round((840-S)/2);
+  g.fillStyle='#11202d';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))g.fillRect(x0+x*px,y0+y*px,px,px);
+  const tx=x0+S+64,w=1200-tx-48;g.fillStyle='#e8472a';g.font='800 116px "Barlow Condensed","Arial Narrow",sans-serif';g.fillText('Scan',tx,y0+96);g.fillText('to play',tx,y0+200);
+  g.fillStyle='#33475a';g.font='600 38px Barlow,sans-serif';['Nothing to install.','Runs in your','browser, on a phone','or a computer.'].forEach((t,i)=>g.fillText(t,tx,y0+282+i*52,w));
+  const show=url.replace(/^https?:\/\//,'').replace(/\/$/,'');g.font='600 32px Barlow,sans-serif';g.fillStyle='#11202d';g.fillText(show,x0,1566,1072)});
+document.getElementById('save').onclick=()=>c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='first-chair-qr.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)});
+document.getElementById('print').onclick=()=>print();
+</script></body></html>

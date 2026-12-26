@@ -1,0 +1,18 @@
+{
+ "name": "First Chair",
+ "short_name": "First Chair",
+ "description": "A 3D freeride ski game you play in the browser. Carve, jump, grab and slide rails down one open mountain, on a phone or a computer.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "landscape",
+ "background_color": "#0c1a27",
+ "theme_color": "#0c1a27",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
